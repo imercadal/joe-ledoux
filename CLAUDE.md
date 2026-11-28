@@ -12,6 +12,10 @@ npm run lint     # Run ESLint
 
 No test framework is configured.
 
+- Don't run `npm run build` while `npm run dev` is running — both write to `.next`, and the dev server starts returning 500s until it's restarted (`rm -rf .next` if needed).
+- `npm run build` prerenders `/author`, which fetches `NEXT_PUBLIC_SITE_URL/api/books` — locally that needs a healthy server on port 3000, so a local build can fail for reasons unrelated to the code. Lint + `npx tsc --noEmit` is the reliable local check; full builds are best verified on a Vercel preview.
+- Workflow: push a feature branch → check the Vercel Preview deployment → merge to `main` (production). Database changes are applied manually by the user in the MongoDB for VS Code Playground (`use('websitedb'); db.getCollection('books')...`); when code depends on new fields, the DB change must land before the deploy.
+
 ## Environment Variables
 
 Required in `.env.local`:
@@ -63,5 +67,6 @@ Two patterns coexist:
 
 ## Planned Work
 
-- **Starting Over companion page** — staged roadmap (slugs → `/author/starting-over` with tabs for endorsements, reviews, events, photos, merch) documented in the `ROADMAP` section of `README.md`. Stage 1 (book slugs) is done.
+- **Starting Over companion page** — staged roadmap (slugs → `/author/starting-over` with tabs for endorsements, reviews, events, photos, merch) documented in the `ROADMAP` section of `README.md`, which is the source of truth for stage status and decisions; original plan at `~/.claude/plans/with-this-information-from-curried-eclipse.md`. Stage 1 (book slugs + direct `getBook()` lookup) is done and deployed; Stage 2 is next. Key decisions: static route `app/author/starting-over/` (overrides `[slug]`), tab content in a static `starting-over-data.ts`, merch links out to external stores (no checkout), related lectures tagged with an optional `book: "starting-over"` field in `lecture-data.ts` rather than duplicated. Don't invent placeholder endorsements/reviews — only use client-provided content. The book title isn't final; the user will update it in the DB.
+- **Legacy ObjectId redirect** — `/author/<ObjectId>` → `/author/<slug>` uses `permanentRedirect()` in the page, which in dev returns a 200 with a meta-refresh rather than a true 308 (the response is already streaming). Works for browsers; if a real 308 is wanted, move it to `middleware.ts`.
 - **Search bar for list/database pages** — client-side search (stage 1: simple substring match; stage 2: filter by section/page) across Publications, Books, Media, Lectures (both routes), Columns, Musician Gigs/Albums, and Career Celebration. Full design (new `SearchBar` component, shared `searchItems` util, per-page wiring) written up at `~/.claude/plans/i-would-like-to-luminous-heron.md` — read that file before starting implementation.

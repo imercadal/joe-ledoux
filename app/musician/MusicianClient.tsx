@@ -50,7 +50,8 @@ export default function MusicianClient(){
                 >
                     <div className='px-6 md:px-20 lg:px-6 lg:pl-36' id="description">
                         <h3 className='text-darker mb-5 font-bold italic'>THE AMYGDALOIDS</h3>
-                        <p className='text-darker text-base/6 mb-2'>The Amygdaloids are a New York City band formed in 2006 by scientists Joseph LeDoux, Tyler Volk and Daniella Schiller. They created their own genre, Heavy MeNtal (love songs about mind and brain and mental disorders) and released five albums between 2007 and 2015. The band has played with Rosanne Cash, Lenny Kaye, and other rock stars. LeDoux&apos;s music has become so entwined with his work that he is often asked to bring the band when he lectures in the US and even abroad. LeDoux&apos;s songs have been the basis of a musical called <i>Map of Your Mind</i>, and appear in Werner Herzog&apos;s 2024 documentary, <i>Theatre of Thought</i>. His life, work and music are the subject of a documentary on Amazon called &quot;Neuroscience and Emotions&quot;.</p>
+                        <p className='text-darker text-base/6 mb-2'>
+                        The Amygdaloids are a New York City band that formed in 2006. They play original songs about mind and brain and mental disorders and call their genre &quot;Heavy Mental&quot;. In 2007 the New York Times described them as &quot;A band of scientists who really are a band&quot;. They went on to release five Heavy Mental studio albums. The current band consists of Joseph LeDoux (vocals and guitar); Colin Dempsey (vocals and guitar); Amanda Thorpe (vocals); Jon Kessler (lead guitar); David Humphrey (bass); Daniela Schiller (drums). They also exist as an acoustic guitar duo that has played Heavy Mental songs in the US, Mexico City, Rio, Rome, Turin, Porto, London, Stockholm, and more.</p>
                         <ArrowLongRightIcon className="inline h-5 w-5 text-accent" />
                         <button
                             onClick={() => setIsModalOpen(true)}
@@ -149,10 +150,7 @@ export default function MusicianClient(){
             </section>
 
             <section id="gallery" className="container px-4 py-6 mx-auto max-w-4xl mb-4">
-                <h2 className="text-2xl font-bold mb-4 tracking-wider">Gallery</h2>
-                <div>
-                <ImageGallery images={imageNames} folder="musicianPictures"/>
-                </div>
+                <ImageGallery images={imageNames} folder="musicianPictures" title="Gallery"/>
             </section>
             <section className="container px-4 mx-auto max-w-4xl">
                 <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className='text-accent font-bold hover:opacity-75'>
