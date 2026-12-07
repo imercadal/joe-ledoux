@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Show } from './show-data';
+import ShowCardWrapper from './ShowCardWrapper';
 import Link from 'next/link';
 import { ArrowLongRightIcon } from "@heroicons/react/16/solid";
 
@@ -13,8 +14,8 @@ export default function ShowList({ shows }: { shows: Show[] }) {
     <div>
       <ul role="list" className="grid grid-cols-1 gap-x-4 gap-y-8 sm:gap-x-6 xl:gap-x-8">
         {visibleShows.map((show) => (
-          <li key={show._id} className="sm:flex border p-4 rounded shadow">
-            <div>
+          <li key={show._id} className={`sm:flex border p-4 rounded shadow${show.showUrl ? ' hover:shadow-xl hover:bg-lightAccent/40 transition' : ''}`}>
+            <ShowCardWrapper url={show.showUrl}>
               <p>
                 <strong>
                   {show.date.toLocaleDateString('en-US', {
@@ -31,7 +32,7 @@ export default function ShowList({ shows }: { shows: Show[] }) {
               <p className='text-xs mb-2'>{show.band}</p>
               <h4 className="text-lg font-bold">{show.title}</h4>
               <h2 className='mb-2'>{show.venue}</h2>
-            </div>
+            </ShowCardWrapper>
           </li>
         ))}
       </ul>

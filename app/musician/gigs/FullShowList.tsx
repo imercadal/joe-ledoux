@@ -1,4 +1,5 @@
 import { Show } from '../show-data';
+import ShowCardWrapper from '../ShowCardWrapper';
 
 export default function ShowList({ shows }: { shows: Show[] }) {
 
@@ -6,8 +7,8 @@ export default function ShowList({ shows }: { shows: Show[] }) {
     <div>
       <ul role="list" className="grid grid-cols-1 gap-x-4 gap-y-6 sm:gap-x-6 xl:gap-x-8">
         {shows.map((show) => (
-          <li key={show._id} className="sm:flex p-3 rounded shadow-lg">
-            <div>
+          <li key={show._id} className={`sm:flex p-3 rounded shadow-lg${show.showUrl ? ' hover:shadow-xl hover:bg-lightAccent/40 transition' : ''}`}>
+            <ShowCardWrapper url={show.showUrl}>
               <p className='text-dark'>
                 <strong>
                   {show.date.toLocaleDateString('en-US', {
@@ -26,7 +27,7 @@ export default function ShowList({ shows }: { shows: Show[] }) {
               <h2 className='inline mb-2'>{show.venue}</h2>
               {show.address && <p className="mt-1 text-dark text-xs">{show.address}</p>}
               {show.notes && <p className="text-dark text-xs mt-1">{show.notes}</p>}
-            </div>
+            </ShowCardWrapper>
           </li>
         ))}
       </ul>
