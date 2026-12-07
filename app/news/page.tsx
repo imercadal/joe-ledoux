@@ -14,6 +14,13 @@ export default function NewsPage(){
       <main className="p-4 bg-lightText min-h-screen">
         <h1 className="max-w-4xl mx-auto mt-4 sm:mt-12 text-3xl font-bold text-dark">Forthcoming</h1>
         <NewsCard
+          href="http://place.mise-en.org"
+          title="The Amygdaloids 20th Anniversary — Spectrum X MISE, 45 Saint Nicholas Avenue, New York, NY, 7:30 pm"
+          tag="Music"
+          date={new Date('2026-12-05T19:30:00')}
+          external
+        />
+        <NewsCard
           href="https://www.cogneurosociety.org/george-a-miller-award/"
           title="Joe is awarded the 32nd Annual George A. Miller Prize in Cognitive Neuroscience (GAM)"
           tag="Awards"
