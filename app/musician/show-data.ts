@@ -912,5 +912,17 @@ export const shows: Show[] = [
     band: "Joe and Colin",
     date: new Date("2025-09-08"),
     venue: "(see the Eunice News article about the event in Writeups)"
+  },
+
+  // 2026 Shows
+  {
+    _id: 145,
+    title: "The Amygdaloids 20th Anniversary",
+    band: "Amygdaloids",
+    date: new Date("2026-12-05T19:30:00"),
+    venue: "Spectrum X MISE",
+    address: "45 Saint Nicholas Avenue, New York, NY 10026",
+    notes: "Tickets: place.mise-en.org",
+    showUrl: "http://place.mise-en.org"
   }
 ]
