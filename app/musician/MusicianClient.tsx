@@ -17,7 +17,7 @@ export default function MusicianClient(){
         "MusicPhoto_14", "MusicPhoto_15", "MusicPhoto_16", "MusicPhoto_17", "MusicPhoto_18",
         "MusicPhoto_19", "MusicPhoto_20", "MusicPhoto_21", "MusicPhoto_23", "MusicPhoto_24",
         "MusicPhoto_26", "MusicPhoto_27", "MusicPhoto_28", "MusicPhoto_29", "MusicPhoto_30",
-        "MusicPhoto_51", "MusicPhoto_52", "MusicPhoto_53"
+        "MusicPhoto_51", "MusicPhoto_52", "MusicPhoto_53", "MusicPhoto_54", "MusicPhoto_55", "MusicPhoto_56"
     ];
 
     return(
@@ -139,20 +139,20 @@ export default function MusicianClient(){
                 </div>
             </section>
             <section id="albums" className='container mt-4 md:mt-8 py-3 max-w-4xl mx-auto'>
-                <h2 className="text-2xl font-bold px-4 ">Albums</h2>
+                <h2 className="text-2xl font-bold px-6 sm:px-4">Albums</h2>
                 <AlbumList albums={ albums }/>
             </section>
 
-            <section id="gigs" className="container px-4 my-4 py-3 md:py-6 mx-auto flex-col justify-center max-w-4xl">
+            <section id="gigs" className="container px-6 sm:px-4 my-4 py-3 md:py-6 mx-auto flex-col justify-center max-w-4xl">
                 <h2 className="text-2xl font-bold mb-1">Gigs</h2>
                 <p className='text-darker italic mb-3'><b>Note: </b>For this list, &apos;Amygdaloids&apos; means the full band, the acoustic duos Half Full and So We Are, and solo performances by Joe.</p>
                 <ShowList shows={ shows }/>
             </section>
 
-            <section id="gallery" className="container px-4 py-6 mx-auto max-w-4xl mb-4">
+            <section id="gallery" className="container px-6 sm:px-4 py-6 mx-auto max-w-4xl mb-4">
                 <ImageGallery images={imageNames} folder="musicianPictures" title="Gallery"/>
             </section>
-            <section className="container px-4 mx-auto max-w-4xl">
+            <section className="container px-6 sm:px-4 mx-auto max-w-4xl">
                 <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className='text-accent font-bold hover:opacity-75'>
                     <i>Go to top </i>
                     <ArrowLongUpIcon className='inline h-4 w-5'/>

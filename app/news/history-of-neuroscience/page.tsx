@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function HistoryPage() {
     return (
-        <main className="p-4 bg-lightText min-h-screen">
+        <main className="py-4 px-6 sm:px-4 bg-lightText min-h-screen">
             <h1 className="max-w-4xl mx-auto mt-12 text-3xl font-bold text-dark">
                 Lecture: History of Neuroscience
             </h1>

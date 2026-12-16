@@ -3,15 +3,17 @@ import Link from 'next/link';
 
 interface NewsCardProps {
   href: string;
-  imgSrc?: string;
+  images?: string[];
   title: string;
+  description?: string;
   tag: string;
   date: Date;
   external?: boolean;
 }
 
-export default function NewsCard({ href, imgSrc, title, tag, date, external = false }: NewsCardProps) {
+export default function NewsCard({ href, images = [], title, description, tag, date, external = false }: NewsCardProps) {
   const Wrapper = external ? 'a' : Link;
+  const singleImage = images.length === 1 ? images[0] : undefined;
 
   return (
     <Wrapper
@@ -19,12 +21,27 @@ export default function NewsCard({ href, imgSrc, title, tag, date, external = fa
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className="block"
     >
-      <div className="max-w-4xl mx-auto mb-12 px-6 md:px-4 sm:px-0">
+      <div className="max-w-4xl mx-auto mb-12">
+        {images.length > 1 &&
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-2">
+          {images.map((src, i) => (
+            <Image
+              key={src}
+              src={src}
+              alt={`${title} — photo ${i + 1}`}
+              width={800}
+              height={500}
+              sizes="(max-width: 640px) 33vw, 290px"
+              className="w-full aspect-[4/3] object-cover rounded-md"
+            />
+          ))}
+        </div>
+        }
         <div className="sm:flex border-b border-gray-300">
-          {imgSrc && 
+          {singleImage &&
           <div className="sm:py-4 sm:pr-6">
             <Image
-              src={imgSrc}
+              src={singleImage}
               alt={title}
               width={800}
               height={500}
@@ -46,7 +63,10 @@ export default function NewsCard({ href, imgSrc, title, tag, date, external = fa
               </p>
             </div>
             <div className="w-full flex items-end justify-between">
-              <h2 className="mb-2 mt-2 text-lg font-bold">{title}</h2>
+              <div>
+                <h2 className="mb-2 mt-2 text-lg font-bold">{title}</h2>
+                {description && <p className="mb-3 text-sm text-gray-700">{description}</p>}
+              </div>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"

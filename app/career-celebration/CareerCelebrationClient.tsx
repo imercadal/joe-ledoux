@@ -151,9 +151,9 @@ export default function CareerCelebrationClient() {
                     <h3 className="text-base sm:text-lg text-lightText px-8 sm:px-0 text-center">Honoring decades of dedication, discovery, and inspiration</h3>
                 </div>
             </header>
-            <main className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-6 space-y-16">
+            <main className="container mx-auto max-w-4xl px-6 lg:px-8 py-6 space-y-16">
                 {/* Intro */}
-                <section className="flex flex-col sm:flex-row gap-6 max-w-6xl mx-auto px-4 py-2">
+                <section className="flex flex-col sm:flex-row gap-6 max-w-6xl mx-auto sm:px-4 py-2">
                     {/* Image - takes 2/3 on sm+ screens */}
                     <div className="md:w-2/5 w-full">
                         <div className="relative overflow-hidden rounded-2xl shadow-2xl">

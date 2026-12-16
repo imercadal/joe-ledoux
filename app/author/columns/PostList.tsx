@@ -7,7 +7,7 @@ export default function PostList({ posts }: { posts: Post[]}) {
     const personalBlogPosts = posts.filter((post) => post.mediaCompany === "Personal Blog");
 
     return(
-        <main className='container px-6 mx-auto pb-12 pl-8 lg:pl-0 flex flex-col sm:flex-row gap-4 max-w-3xl items-start justify-center'> 
+        <main className='container px-6 mx-auto pb-12 sm:pl-8 lg:pl-0 flex flex-col sm:flex-row gap-4 max-w-3xl items-start justify-center'> 
             <div className='w-full sm:w-1/2 pl-0 sm:pl-6'>
                 <div className='flex gap-x-4 mb-4 items-center'>    
                     <Image alt="Personal Blog Logo" src='/950_Blogspot.png' className="size-10 rounded-full bg-gray-50" width={10} height={10} />
