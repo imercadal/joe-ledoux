@@ -21,7 +21,7 @@ export default function NewsCard({ href, images = [], title, description, tag, d
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className="block"
     >
-      <div className="max-w-4xl mx-auto mb-12 px-6 md:px-4 sm:px-0">
+      <div className="max-w-4xl mx-auto mb-12">
         {images.length > 1 &&
         <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-2">
           {images.map((src, i) => (

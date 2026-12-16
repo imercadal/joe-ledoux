@@ -22,7 +22,7 @@ export default function AboutPage() {
       <AboutBackgroundSlideshow images={images} fadeDuration={2} intervalMs={5000} />
       <div className="relative z-10">
         <div className="relative max-w-xl xl:max-w-3xl 2xl:max-w-4xl sm:w-1/2 sm:w-3/5 py-10 md:py-16 lg:py-24 flex justify-start text-lightText">
-          <div className="px-8 sm:pl-16 md:pl-24 xl:pl-56 2xl:pl-80 flex flex-col justify-start">
+          <div className="px-6 sm:pr-8 sm:pl-16 md:pl-24 xl:pl-56 2xl:pl-80 flex flex-col justify-start">
             <div className="text-sm">
             Joseph LeDoux is neuroscientist at New York University and an elected member of the National Academy of Sciences and the American Academy of Arts and Sciences. He has received numerous awards for his work and has written a number of well-received books. His work and writings have focused on the topics of emotion, memory, and consciousness, and their interaction in the brain. He is also the lead singer and songwriter in the rock band, the Amygdaloids. His music has been the subject of a play, <i>Map of Your Mind</i>, and was featured in Werner Herzog’s 2024 film, <i>Theatre of Thought</i>. A documentary on Amazon, <i>Neuroscience and Emotions</i>, explores his Life, work and music.
 
@@ -168,7 +168,7 @@ export default function AboutPage() {
       {/* Content *
       <div className="relative z-10">
         <div className="relative max-w-xl xl:max-w-3xl 2xl:max-w-4xl sm:w-1/2 sm:w-3/5 py-10 md:py-16 lg:py-24 flex justify-start text-lightText">
-          <div className="px-8 sm:pl-16 md:pl-24 xl:pl-56 2xl:pl-80 flex flex-col justify-start">
+          <div className="px-6 sm:pr-8 sm:pl-16 md:pl-24 xl:pl-56 2xl:pl-80 flex flex-col justify-start">
             <p>
             Joseph LeDoux is neuroscientist at New York University and an elected member of the National Academy of Sciences and the American Academy of Arts and Sciences. He has received numerous awards for his work and has written a number of well-received books. His work and writings have focused on the topics of emotion, memory, and consciousness, and their interaction in the brain. He is also the lead singer and songwriter in the rock band, the Amygdaloids. His music has been the subject of a play, <i>Map of Your Mind</i>, and was featured in Werner Herzog’s 2024 film, <i>Theatre of Thought</i>. A documentary on Amazon, <i>Neuroscience and Emotions</i>, explores his Life, work and music.
             </p>

@@ -61,7 +61,7 @@ export default async function NeuroscientistPage(){
     ]
 
     return(
-        <main className='p-4 bg-lightText'>
+        <main className='py-4 px-6 sm:px-4 bg-lightText'>
             <ImageGrid images={images} />
         </main>
     )

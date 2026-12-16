@@ -18,7 +18,7 @@ function NewsList({ items }: { items: NewsItem[] }) {
 export default function NewsPage(){
 
     return(
-      <main className="p-4 bg-lightText min-h-screen">
+      <main className="py-4 px-6 sm:px-4 bg-lightText min-h-screen">
         {forthcoming.length > 0 && (
           <>
             <h1 className="max-w-4xl mx-auto mt-4 sm:mt-12 text-3xl font-bold text-dark">Forthcoming</h1>
