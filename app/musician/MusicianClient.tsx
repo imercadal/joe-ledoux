@@ -17,7 +17,7 @@ export default function MusicianClient(){
         "MusicPhoto_14", "MusicPhoto_15", "MusicPhoto_16", "MusicPhoto_17", "MusicPhoto_18",
         "MusicPhoto_19", "MusicPhoto_20", "MusicPhoto_21", "MusicPhoto_23", "MusicPhoto_24",
         "MusicPhoto_26", "MusicPhoto_27", "MusicPhoto_28", "MusicPhoto_29", "MusicPhoto_30",
-        "MusicPhoto_51", "MusicPhoto_52", "MusicPhoto_53"
+        "MusicPhoto_51", "MusicPhoto_52", "MusicPhoto_53", "MusicPhoto_54", "MusicPhoto_55", "MusicPhoto_56"
     ];
 
     return(
