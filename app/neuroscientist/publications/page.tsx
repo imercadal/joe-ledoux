@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import PublicationList from "./PublicationsList";
 import { Publication } from './publication-data';
+import { getPublications } from '@/lib/publications';
 import ScrollToTopButton from "@/app/components/ScrollToTop";
 import YearAnchorNav from '@/app/components/YearAnchorNav';
 
-export const dynamic = 'force-dynamic';
+// Cached for a day; POST /api/revalidate refreshes it sooner. Let database errors
+// throw: a failed refresh then keeps serving the last good version of the page.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'Publications',
@@ -14,32 +17,8 @@ export const metadata: Metadata = {
 
 export default async function PublicationsPage(){
 
-        let response;
-        try { 
-            response = await fetch(process.env.NEXT_PUBLIC_SITE_URL + '/api/publications');
-        } catch (err) {
-            console.log("Network error:", err)
-            throw new Error("Network error while fetching publications")
-        }
-    
-        if(!response.ok){
-            console.log("Fetch error:", response.status);
-            throw new Error(`Failed to fetch books: ${response.statusText}`)
-        }
-        
-        let publicationsData;
-        try {
-            publicationsData = await response.json()
-        } catch (err) {
-            console.error("JSON parsing error:", err)
-            throw new Error("Error parsing JSON response from API")
-        }
-    
-        const publications: Publication[] = publicationsData.map((pub: Publication) => ({
-            ...pub,
-            date: new Date(pub.date),
-        }));
-    
+        const publications = await getPublications();
+
         const publicationsByYear = publications.reduce((acc, publication) => {
             const year = publication.date.getFullYear();
             if (!acc[year]) {

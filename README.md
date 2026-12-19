@@ -9,7 +9,7 @@ A full-stack personal website for Joseph E. LeDoux, NYU neuroscientist, author, 
 - Dynamic publications & books from MongoDB Atlas with ISR
 - Page-level SEO: metadata templates, Open Graph, Twitter cards, JSON-LD structured data
 - Framer Motion animations on interactive hotspots
-- Filterable media library with server-side API routes
+- Filterable media library with server-side MongoDB queries
 
 # ARCHITECTURE
 The original, client-approved design unified all media in one page, which could be filtered by field (neuroscience, books, music), media type (written, audio and video), and year. This is why a `/media/_[type]` dynamic route exists in the codebase (the underscore prefix disables it in next.js routing). The client later requested dedicated pages for each media type, so `/media/interviews`, `/media/performances` and `/media/read` each have their own page.
@@ -18,22 +18,20 @@ The original, client-approved design unified all media in one page, which could 
 
   Two patterns coexist depending on how frequently content changes:
   - **MongoDB Atlas** — Publications, books, and media items are stored in a
-    `websitedb` database and fetched server-side via internal API routes
-    (`/api/publications`, `/api/books`, `/api/media`). Media pages use ISR with
-    a 5-minute revalidation window. The individual book page (`/author/[slug]`)
-    is the exception: it queries MongoDB directly through a shared helper —
-    see "Self-fetching and preview deployments" below.
+    `websitedb` database and queried directly by server components through the
+    helpers in `lib/`. The pages are prebuilt and cached for a day (ISR).
+    After editing the database, publish the change right away with:
+    `curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" https://www.joseph-ledoux.com/api/revalidate`
   - **Static TypeScript data files** — Albums, shows, lectures, columns, and
     articles are hardcoded in `*-data.ts` files co-located with their routes.
     These change infrequently enough that a redeploy is acceptable.
 
   ## Self-fetching and preview deployments
 
-  Most server components load their data by fetching the site's own API routes
-  over HTTP, using a base URL from an environment variable
-  (`NEXT_PUBLIC_SITE_URL` or `NEXT_PUBLIC_BASE_URL`). In production that URL
-  is the live site, so on a **Vercel preview deployment** these pages call the
-  *production* API rather than the preview's own code.
+  Server components used to load their data by fetching the site's own API routes
+  over HTTP, using a base URL from an environment variable. In production that
+  URL is the live site, so on a **Vercel preview deployment** these pages called
+  the *production* API rather than the preview's own code.
 
   This surfaced when book pages moved from ObjectId URLs to slugs (Stage 1 of
   the roadmap below). Locally everything worked, but on the preview every book
@@ -41,17 +39,12 @@ The original, client-approved design unified all media in one page, which could 
   asked production's `/api/books/<slug>`, and production — still on the old
   code — rejected anything that wasn't an ObjectId.
 
-  The fix was to stop the book page from calling its own API. The lookup now
-  lives in `app/api/books/get-book.ts` (`getBook(slugOrId)`), which is used by
-  both the `/author/[slug]` page and the `/api/books/[id]` route. As a result:
-  - Previews test their own code, so API changes can be verified before merging
-  - There is one fewer HTTP round trip (and serverless invocation) per page view
-  - The page no longer depends on a base-URL env var being set correctly
-
-  Other pages (`/author`, publications, media) still self-fetch. They work, but
-  have the same weakness and should be converted the same way when their API
-  routes next change — in particular, the Starting Over page (Stage 2) should
-  use `getBook('starting-over')` directly.
+  The fix was to stop pages from calling their own API. All of them now query
+  MongoDB directly through `lib/` (for example `getBook(slugOrId)` in
+  `lib/books.ts`), and the public data API routes are gone. As a result:
+  - Previews test their own code
+  - There is no extra HTTP round trip (and serverless invocation) per render
+  - Pages no longer depend on a base-URL env var being set correctly
 
   ## Server and client components
 

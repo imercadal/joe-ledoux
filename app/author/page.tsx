@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import BookList from "./BookList";
+import { getBooks } from '@/lib/books';
 
-export const revalidate = 3600;
+// Cached for a day; POST /api/revalidate refreshes it sooner. Let database errors
+// throw: a failed refresh then keeps serving the last good version of the page.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'Books by Joseph LeDoux',
@@ -10,28 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AuthorPage() {
+  const books = await getBooks();
 
-  let response;
-  try {
-    response = await fetch(process.env.NEXT_PUBLIC_SITE_URL + '/api/books');
-  } catch (err) {
-    console.log("Network error:", err);
-    throw new Error("Network error while fetching books");
-  }
-      
-  if (!response.ok) {
-    console.log("Fetch error:", response.status);
-    throw new Error(`Failed to fetch books: ${response.statusText}`);
-  }
-
-  let books;
-  try {
-    books = await response.json();
-  } catch (err) {
-    console.error("JSON parsing error:", err);
-    throw new Error("Error parsing JSON response from books API");
-  }
-        
   return (
     <main className="bg-lightText">
       <div className="relative mb-8 h-40 bg-cover bg-center bg-[url('/310_Author_Books.webp')] flex items-center justify-center">

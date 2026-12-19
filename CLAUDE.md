@@ -13,15 +13,15 @@ npm run lint     # Run ESLint
 No test framework is configured.
 
 - Don't run `npm run build` while `npm run dev` is running — both write to `.next`, and the dev server starts returning 500s until it's restarted (`rm -rf .next` if needed).
-- `npm run build` prerenders `/author`, which fetches `NEXT_PUBLIC_SITE_URL/api/books` — locally that needs a healthy server on port 3000, so a local build can fail for reasons unrelated to the code. Lint + `npx tsc --noEmit` is the reliable local check; full builds are best verified on a Vercel preview.
-- Workflow: push a feature branch → check the Vercel Preview deployment → merge to `main` (production). Database changes are applied manually by the user in the MongoDB for VS Code Playground (`use('websitedb'); db.getCollection('books')...`); when code depends on new fields, the DB change must land before the deploy.
+- `npm run build` prerenders the database-backed pages, so it needs the MongoDB credentials and network access to Atlas; the build fails if the database is unreachable.
+- Workflow: push a feature branch → check the Vercel Preview deployment → merge to `main` (production). Database changes are applied manually by the user in the MongoDB for VS Code Playground (`use('websitedb'); db.getCollection('books')...`); when code depends on new fields, the DB change must land before the deploy. Database-backed pages are cached for a day, so after a DB edit call `POST /api/revalidate` (see Data Sources) to publish it right away.
 
 ## Environment Variables
 
 Required in `.env.local`:
 - `MONGODB_USER` — MongoDB Atlas username
 - `MONGODB_PASSWORD` — MongoDB Atlas password
-- `NEXT_PUBLIC_SITE_URL` — Full base URL (e.g. `http://localhost:3000`), used to construct internal API fetch URLs in server components
+- `REVALIDATE_SECRET` — Bearer token for `POST /api/revalidate` (set in Vercel; only needed locally to test that route)
 
 ## Architecture
 
@@ -44,7 +44,11 @@ The site is organized around three personas:
 
 Two patterns coexist:
 
-1. **MongoDB (dynamic)** — Publications and books are stored in MongoDB Atlas (`websitedb` database, `publications` and `books` collections). Server components fetch from internal API routes (`/api/publications`, `/api/books`, `/api/books/[id]`, `/api/media`). All dynamic pages use `export const dynamic = 'force-dynamic'`. The DB connection is cached in module scope (`app/api/db.ts`). Each book document has a unique `slug` field. The lookup (slug first, `_id` fallback for legacy ObjectId links) lives in `getBook()` in `app/api/books/get-book.ts`, shared by `/api/books/[id]` and `/author/[slug]`; the page `permanentRedirect`s ObjectId URLs to the slug URL. The book page calls `getBook()` directly rather than fetching its own API — self-fetching via `NEXT_PUBLIC_*_URL` makes Vercel preview deployments hit the *production* API, so previews don't test their own API changes. Prefer direct DB helpers like this for new server components.
+1. **MongoDB (cached)** — Publications, books and media are stored in MongoDB Atlas (`websitedb` database, `publications`, `books` and `media` collections). Server components query them directly through the helpers in `lib/` (`getBooks`/`getBook`, `getPublications`, `getMedia`; connection in `lib/db.ts`) — there are no public data API routes, and pages must not fetch the site's own API. These pages are prebuilt and use `export const revalidate = 86400`.
+   - **Publishing a DB edit:** `curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" https://www.joseph-ledoux.com/api/revalidate`. A new database-backed page must be added to the list in `app/api/revalidate/route.ts`.
+   - **Don't catch database errors in these pages.** A throw makes Next keep serving the last good version; a caught error would cache the error message for a day.
+   - **Books:** each document has a unique `slug`. `getBook()` looks up by slug, then by `_id` for legacy ObjectId links, which the page `permanentRedirect`s to the slug URL. Unknown slugs call `notFound()`.
+   - **Don't add a root `app/loading.tsx`.** It starts streaming a 200 before the page runs, which turns those redirects and 404s into 200s.
 
 2. **Static TypeScript data files** — Albums, shows, media items, lectures, columns, articles, and nav structure (`app/components/header-data.ts`) are hardcoded in `*-data.ts` files co-located with their feature routes/components.
 
@@ -68,5 +72,4 @@ Two patterns coexist:
 ## Planned Work
 
 - **Starting Over companion page** — staged roadmap (slugs → `/author/starting-over` with tabs for endorsements, reviews, events, photos, merch) documented in the `ROADMAP` section of `README.md`, which is the source of truth for stage status and decisions; original plan at `~/.claude/plans/with-this-information-from-curried-eclipse.md`. Stage 1 (book slugs + direct `getBook()` lookup) is done and deployed; Stage 2 is next. Key decisions: static route `app/author/starting-over/` (overrides `[slug]`), tab content in a static `starting-over-data.ts`, merch links out to external stores (no checkout), related lectures tagged with an optional `book: "starting-over"` field in `lecture-data.ts` rather than duplicated. Don't invent placeholder endorsements/reviews — only use client-provided content. The book title isn't final; the user will update it in the DB.
-- **Legacy ObjectId redirect** — `/author/<ObjectId>` → `/author/<slug>` uses `permanentRedirect()` in the page, which in dev returns a 200 with a meta-refresh rather than a true 308 (the response is already streaming). Works for browsers; if a real 308 is wanted, move it to `middleware.ts`.
 - **Search bar for list/database pages** — client-side search (stage 1: simple substring match; stage 2: filter by section/page) across Publications, Books, Media, Lectures (both routes), Columns, Musician Gigs/Albums, and Career Celebration. Full design (new `SearchBar` component, shared `searchItems` util, per-page wiring) written up at `~/.claude/plans/i-would-like-to-luminous-heron.md` — read that file before starting implementation.

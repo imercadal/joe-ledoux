@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import FilterableMedia from '../FilterableMedia';
+import { getMedia } from '@/lib/media';
 import Banner from '@/app/components/Banner';
 import { bannerImages } from '@/config/bannerConfig';
 
-export const revalidate = 300;
+// Cached for a day; POST /api/revalidate refreshes it sooner. Let database errors
+// throw: a failed refresh then keeps serving the last good version of the page.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'Performances',
@@ -12,13 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PerformancesPage() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-  const url = new URL('/api/media', baseUrl);
-  url.searchParams.set('group', 'performances');
-
-  const res = await fetch(url.toString(), { next: { revalidate: 300 } });
-  if (!res.ok) throw new Error('Failed to fetch performances');
-  const media = await res.json();
+  const media = await getMedia('performances');
 
   return (
     <section className="bg-darkest min-h-[calc(100vh-170px)]">

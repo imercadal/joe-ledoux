@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/The-Four-Realms-of-Existence.html",
-        destination: "/author/67c773e439d91c4c35170cb4",
+        destination: "/author/the-four-realms-of-existence",
         permanent: true,
       },
     ];
