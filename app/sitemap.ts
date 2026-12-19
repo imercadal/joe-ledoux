@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { connectToDb } from './api/db'
+import { getBooks } from '@/lib/books'
 
 const BASE_URL = 'https://www.joseph-ledoux.com'
 
@@ -26,19 +26,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/news/history-of-neuroscience`,           lastModified: new Date(), changeFrequency: 'yearly',  priority: 0.7 },
   ]
 
-  let bookRoutes: MetadataRoute.Sitemap = []
-  try {
-    const { db } = await connectToDb()
-    const books = await db.collection('books').find({}, { projection: { slug: 1 } }).toArray()
-    bookRoutes = books.map((book) => ({
-      url: `${BASE_URL}/author/${book.slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly' as const,
-      priority: 0.8,
-    }))
-  } catch (error) {
-    console.error('Failed to fetch books for sitemap:', error)
-  }
+  // Let database errors throw so a failed refresh keeps the last good sitemap
+  const books = await getBooks()
+  const bookRoutes: MetadataRoute.Sitemap = books.map((book) => ({
+    url: `${BASE_URL}/author/${book.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'yearly',
+    priority: 0.8,
+  }))
 
   return [...staticRoutes, ...bookRoutes]
 }
